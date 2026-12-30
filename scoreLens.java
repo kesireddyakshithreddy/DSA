@@ -37,7 +37,7 @@ public class scoreLens {
     // 4. Sort Player Scores - O(n log n)
     static void sortScores(int[] scores) {
         Arrays.sort(scores);
-        System.out.println(Arrays.toString(scores));
+        System.out.println("Sorted Scores: " + Arrays.toString(scores));
     }
 
     // 5. Compare Every Score - O(n^2)
@@ -107,48 +107,54 @@ public class scoreLens {
 
     // 11. Recursive Sum - O(n)
     static int recursiveSum(int[] runs, int n) {
-        if (n == 0)
+        if (n == 0) {
             return 0;
+        }
 
         return runs[n - 1] + recursiveSum(runs, n - 1);
     }
 
     // 12. Feasibility Check - O(1)
     static void feasibilityCheck(int deliveries) {
-        if (deliveries <= 10000)
+        if (deliveries <= 10000) {
             System.out.println("Input is Feasible");
-        else
+        } else {
             System.out.println("Input is Too Large");
+        }
     }
 
     // 13. Factorial Using Recursion - O(n)
     static int factorial(int n) {
-        if (n <= 1)
+        if (n <= 1) {
             return 1;
+        }
 
         return n * factorial(n - 1);
     }
 
     // 14. Fibonacci Using Recursion - O(2^n)
     static int fibonacci(int n) {
-        if (n <= 1)
+        if (n <= 1) {
             return n;
+        }
 
         return fibonacci(n - 1) + fibonacci(n - 2);
     }
 
     // 15. Power Calculation - O(n)
     static int power(int base, int p) {
-        if (p == 0)
+        if (p == 0) {
             return 1;
+        }
 
         return base * power(base, p - 1);
     }
 
     // 16. Print Numbers Using Recursion - O(n)
     static void printNumbers(int n) {
-        if (n == 0)
+        if (n <= 0) {
             return;
+        }
 
         printNumbers(n - 1);
         System.out.print(n + " ");
@@ -156,8 +162,9 @@ public class scoreLens {
 
     // 17. Reverse Array Using Recursion - O(n)
     static void reverseArray(int[] arr, int left, int right) {
-        if (left >= right)
+        if (left >= right) {
             return;
+        }
 
         int temp = arr[left];
         arr[left] = arr[right];
@@ -168,11 +175,13 @@ public class scoreLens {
 
     // 18. Palindrome Using Recursion - O(n)
     static boolean palindrome(String s, int left, int right) {
-        if (left >= right)
+        if (left >= right) {
             return true;
+        }
 
-        if (s.charAt(left) != s.charAt(right))
+        if (s.charAt(left) != s.charAt(right)) {
             return false;
+        }
 
         return palindrome(s, left + 1, right - 1);
     }
@@ -194,8 +203,9 @@ public class scoreLens {
 
     // 20. Recursive Number Sum - O(n)
     static int numberSum(int n) {
-        if (n == 0)
+        if (n <= 0) {
             return 0;
+        }
 
         return n + numberSum(n - 1);
     }
@@ -211,6 +221,78 @@ public class scoreLens {
         return sum;
     }
 
+    // 22. ArrayList Operations
+    static void arrayListOperations() {
+        ArrayList<String> players = new ArrayList<>();
+
+        players.add("Virat");
+        players.add("Rohit");
+        players.add("Dhoni");
+
+        System.out.println("Player List: " + players);
+
+        System.out.println("First Player: " + players.get(0));
+
+        players.remove("Dhoni");
+
+        System.out.println("After Removing: " + players);
+
+        System.out.println("Contains Virat: "
+                + players.contains("Virat"));
+
+        System.out.println("Total Players: " + players.size());
+    }
+
+    // 23. String Methods
+    static void stringMethods(String name) {
+        System.out.println("Player Name: " + name);
+        System.out.println("Length: " + name.length());
+        System.out.println("Uppercase: " + name.toUpperCase());
+        System.out.println("Lowercase: " + name.toLowerCase());
+        System.out.println("First Character: " + name.charAt(0));
+
+        int end = Math.min(3, name.length());
+        System.out.println("Substring: " + name.substring(0, end));
+
+        System.out.println("Contains 'Vir': "
+                + name.contains("Vir"));
+
+        System.out.println("Replace: "
+                + name.replace("Virat", "Player"));
+
+        System.out.println("Equals Virat: "
+                + name.equals("Virat"));
+    }
+
+    // 24. Prefix Sum Array
+    static void prefixSumArray(int[] runs) {
+        int[] prefix = new int[runs.length + 1];
+
+        for (int i = 0; i < runs.length; i++) {
+            prefix[i + 1] = prefix[i] + runs[i];
+        }
+
+        System.out.println("Prefix Sum: "
+                + Arrays.toString(
+                    Arrays.copyOfRange(prefix, 1, prefix.length)
+                ));
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Left Index: ");
+        int left = sc.nextInt();
+
+        System.out.print("Enter Right Index: ");
+        int right = sc.nextInt();
+
+        if (left >= 0 && right < runs.length && left <= right) {
+            int total = prefix[right + 1] - prefix[left];
+            System.out.println("Range Sum: " + total);
+        } else {
+            System.out.println("Invalid Range");
+        }
+    }
+
     // Main Method
     public static void main(String[] args) {
 
@@ -224,6 +306,7 @@ public class scoreLens {
 
         do {
             System.out.println("\n===== SCORELENS CRICKET ANALYZER =====");
+
             System.out.println("1. Score Calculation");
             System.out.println("2. Binary Search");
             System.out.println("3. Display Ball Scores");
@@ -245,9 +328,12 @@ public class scoreLens {
             System.out.println("19. Generate Permutations");
             System.out.println("20. Recursive Number Sum");
             System.out.println("21. Iteration vs Recursion");
+            System.out.println("22. ArrayList Operations");
+            System.out.println("23. String Methods");
+            System.out.println("24. Prefix Sum Array");
             System.out.println("0. Exit");
 
-            System.out.print("Enter Your Choice: ");
+            System.out.print("\nEnter Your Choice: ");
             choice = sc.nextInt();
 
             switch (choice) {
@@ -327,9 +413,11 @@ public class scoreLens {
                     int p = sc.nextInt();
 
                     if (p < 0) {
-                        System.out.println("Enter non-negative power");
+                        System.out.println(
+                                "Enter non-negative power");
                     } else {
-                        System.out.println("Result: " + power(base, p));
+                        System.out.println(
+                                "Result: " + power(base, p));
                     }
                     break;
 
@@ -352,10 +440,11 @@ public class scoreLens {
                     System.out.print("Enter Word: ");
                     String word = sc.next();
 
-                    if (palindrome(word, 0, word.length() - 1))
+                    if (palindrome(word, 0, word.length() - 1)) {
                         System.out.println("Palindrome");
-                    else
+                    } else {
                         System.out.println("Not Palindrome");
+                    }
                     break;
 
                 case 19:
@@ -367,7 +456,8 @@ public class scoreLens {
 
                 case 20:
                     System.out.print("Enter Number: ");
-                    System.out.println("Sum: " + numberSum(sc.nextInt()));
+                    System.out.println(
+                            "Sum: " + numberSum(sc.nextInt()));
                     break;
 
                 case 21:
@@ -381,8 +471,23 @@ public class scoreLens {
                             + numberSum(n));
                     break;
 
+                case 22:
+                    arrayListOperations();
+                    break;
+
+                case 23:
+                    System.out.print("Enter Player Name: ");
+                    String name = sc.next();
+                    stringMethods(name);
+                    break;
+
+                case 24:
+                    prefixSumArray(runs);
+                    break;
+
                 case 0:
-                    System.out.println("Thank You for Using ScoreLens!");
+                    System.out.println(
+                            "Thank You for Using ScoreLens!");
                     break;
 
                 default:
